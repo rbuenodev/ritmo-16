@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import {createLocalRepository,defaultSettings,type DayRecord} from './plan';
+import {exportBackup,validateBackup} from './backup';
+import {calculateMenu,defaultDayRecord,selectionsFromRecord,suggestionForWeekday,selectionText,scalePortion} from './menu';
+
+const monday='2026-01-05';
+const selections=suggestionForWeekday(0).map(item=>item.mealId==='meal-dinner'?{...item,choiceId:'dinner-d'}:item);
+const withBedtime=[...selections,{mealId:'meal-bedtime',choiceId:'bedtime-a',portions:1}];
+assert.deepEqual(calculateMenu(withBedtime),{lines:calculateMenu(withBedtime).lines,calories:2215,proteinG:169});
+assert.deepEqual([calculateMenu(selections).calories,calculateMenu(selections).proteinG],[2095,165]);
+assert.deepEqual([calculateMenu([...selections,{mealId:'meal-bedtime',choiceId:'bedtime-a',portions:0.5}]).calories-calculateMenu(selections).calories,calculateMenu([...selections,{mealId:'meal-bedtime',choiceId:'bedtime-a',portions:0.5}]).proteinG-calculateMenu(selections).proteinG],[60,2]);
+const fractional=[{mealId:'meal-lunch',choiceId:'lunch-a',portions:0.5},{mealId:'meal-lunch',choiceId:'lunch-c',portions:0.5},{mealId:'meal-lunch',choiceId:'lunch-b',portions:0.5}];
+assert.deepEqual([calculateMenu(fractional).calories,calculateMenu(fractional).proteinG],[1020,81]);
+assert.equal(calculateMenu([{mealId:'meal-bedtime',choiceId:'bedtime-a',portions:0.5}]).lines[0].portion,'10 g');
+assert.equal(calculateMenu([{mealId:'meal-breakfast',choiceId:'breakfast-a',portions:0.5}]).lines[0].portion,'1 ovos, 1 fatias de pão integral, 0.5 banana, 15 g whey, 100 ml leite desnatado');
+assert.equal(scalePortion('2 Rap10, 130 g frango, 200 ml leite, 1 unidade',0.5),'1 Rap10, 65 g frango, 100 ml leite, 0.5 unidade');
+assert.equal(scalePortion('2 Rap10, 130 g frango, 200 ml leite, 1 unidade',2),'4 Rap10, 260 g frango, 400 ml leite, 2 unidade');
+const halfWrap=calculateMenu([{mealId:'meal-dinner',choiceId:'dinner-b',portions:0.5}]);
+assert.equal(halfWrap.lines[0].portion,'1 Rap10, 65 g frango, 15 g requeijão light, alface e tomate');
+assert.deepEqual([halfWrap.calories,halfWrap.proteinG],[260,25]);
+const doubleWrap=calculateMenu([{mealId:'meal-dinner',choiceId:'dinner-b',portions:2}]);
+assert.equal(doubleWrap.lines[0].portion,'4 Rap10, 260 g frango, 60 g requeijão light, alface e tomate');
+assert.deepEqual([doubleWrap.calories,doubleWrap.proteinG],[1040,98]);
+assert.match(selectionText(monday,[{mealId:'meal-dinner',choiceId:'dinner-b',portions:0.5}]),/1 Rap10/);
+assert.match(selectionText(monday,[{mealId:'meal-dinner',choiceId:'dinner-b',portions:2}]),/4 Rap10/);
+const legacyRecord={...defaultDayRecord,mealOptions:[{mealId:'meal-lunch',portions:1},{id:'meal-bedtime',portion:0.5}]} as unknown as DayRecord;
+assert.deepEqual(selectionsFromRecord(legacyRecord,0).filter(item=>item.mealId==='meal-lunch'||item.mealId==='meal-bedtime'),[{mealId:'meal-lunch',choiceId:'lunch-a',portions:1},{mealId:'meal-bedtime',choiceId:'bedtime-a',portions:0.5}]);
+const copied=selectionText(monday,[{mealId:'meal-bedtime',choiceId:'bedtime-a',portions:0.5}]);
+assert.match(copied,/06h45.*água 300–500 ml.*café sem açúcar opcional/);
+assert.match(copied,/10 g/);
+assert.match(copied,/pesados prontos.*marca e preparo/);
+
+class MemoryStorage implements Storage {private data=new Map<string,string>();get length(){return this.data.size}clear(){this.data.clear()}getItem(key:string){return this.data.get(key)??null}key(index:number){return [...this.data.keys()][index]??null}removeItem(key:string){this.data.delete(key)}setItem(key:string,value:string){this.data.set(key,String(value))}}
+const storage=new MemoryStorage();const repository=createLocalRepository(storage);
+const otherDate='2026-01-04';const other:DayRecord={...defaultDayRecord,weight:81,habits:[{id:'habit-water',completed:true}]};
+await repository.saveDay(otherDate,other);
+const created:DayRecord={...defaultDayRecord,mealOptions:withBedtime};await repository.saveDay(monday,created);
+assert.equal((await repository.getDay(otherDate))?.weight,81);
+assert.deepEqual(selectionsFromRecord(await repository.getDay(monday),0),withBedtime);
+const backup=await exportBackup(repository,storage);
+assert.equal(validateBackup(backup),true);
+assert.deepEqual(backup.days.map(item=>item.date),[otherDate,monday].sort());
+assert.equal(backup.settings?.goals.calories,defaultSettings.goals.calories);
+console.log('menu: sums, fractional portions, first-day persistence and backup passed');

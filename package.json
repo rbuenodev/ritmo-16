@@ -1,0 +1,29 @@
+{
+  "name": "treinos-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test:calendar": "tsx src/domain/calendar.test.ts",
+    "test:evolution": "tsx src/domain/evolution.test.ts",
+    "test:backup": "tsx src/domain/backup.test.ts",
+    "test:menu": "tsx src/domain/menu.test.ts",
+    "test:shopping": "tsx src/domain/shopping.test.ts"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tsx": "latest",
+    "typescript": "latest"
+  }
+}

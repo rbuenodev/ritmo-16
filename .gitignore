@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+/specs/
+/.lean-spec/
+/.agents/
+/.codex/
+/AGENTS.md
+.env*

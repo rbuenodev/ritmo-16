@@ -1,0 +1,46 @@
+import React, {useMemo, useRef, useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {dayNumber,localDate,phaseForWeek,phaseWeek,shiftDate,type LocalDate} from './domain/calendar';
+import {defaultSettings,getLocalSettings,saveLocalSettings,localRepository,plan,type LocalSettings} from './domain/plan';
+import {exportBackup,restoreBackup,validateBackup} from './domain/backup';
+import {WorkoutPanel} from './WorkoutPanel';
+import {MenuPanel} from './MenuPanel';
+import {ShoppingPanel} from './ShoppingPanel';
+import {EvolutionPanel} from './EvolutionPanel';
+import {TodayPanel} from './TodayPanel';
+import './style.css';
+const tabs=['Hoje','Treino','Alimentação','Evolução'] as const;
+const icons=['◷','▤','◉','↗'];
+const fmt=(d:LocalDate)=>new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'}).format(new Date(`${d}T12:00:00`));
+function App(){
+ const [tab,setTab]=useState<typeof tabs[number]>('Hoje'); const [date,setDate]=useState<LocalDate>(localDate(new Date()));
+ const [showPhases,setShowPhases]=useState(false);
+ const [backupMessage,setBackupMessage]=useState(''); const importRef=useRef<HTMLInputElement>(null);
+ const [settings,setSettings]=useState<LocalSettings>(()=>{try{return getLocalSettings()}catch{return defaultSettings}});
+ const [showStart,setShowStart]=useState(!settings.startDate); const [draft,setDraft]=useState(settings.startDate||localDate(new Date())); const [mealTab,setMealTab]=useState('Cardápio');
+ const preview=!settings.startDate || dayNumber(date,settings.startDate as LocalDate)<1; const day=settings.startDate?dayNumber(date,settings.startDate as LocalDate):1; const week=Math.max(1,phaseWeek(date,settings.startDate as LocalDate||date)); const phase=plan.phases[phaseForWeek(week)];
+ const setStart=()=>{const next={...settings,startDate:draft};try{saveLocalSettings(next);setSettings(next);setShowStart(false);setBackupMessage('')}catch{setBackupMessage('Não foi possível salvar. Seus dados podem não estar salvos.')} };
+ const doExport=async()=>{try{const data=await exportBackup(localRepository);const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const link=document.createElement('a');link.href=url;link.download=`treinos-backup-${localDate(new Date())}.json`;link.click();URL.revokeObjectURL(url);setBackupMessage('Backup exportado.')}catch{setBackupMessage('Falha ao exportar o backup.')}};
+ const doImport=async(file:File)=>{try{const parsed:unknown=JSON.parse(await file.text());if(!validateBackup(parsed)){setBackupMessage('Backup inválido. Nenhum registro foi alterado.');return}if(!window.confirm(`Restaurar ${parsed.days.length} dias e ${parsed.weeks.length} semanas? As datas e semanas incluídas substituirão registros com a mesma chave; os demais dias e semanas serão preservados.${parsed.settings?' As configurações locais também serão substituídas.':''}`))return;await restoreBackup(localRepository,parsed);setBackupMessage('Backup restaurado.')}catch{setBackupMessage('Falha ao restaurar. Os registros existentes foram preservados.')}};
+ const weekDates=useMemo(()=>Array.from({length:7},(_,i)=>shiftDate(date,i-(new Date(`${date}T12:00:00`).getDay()+6)%7)),[date]);
+ const [view,setView]=useState<'day'|'week'>('day');
+ React.useEffect(()=>{if(tab!==tabs[2]||mealTab!=='Cardápio') setView('day')},[tab,mealTab]);
+ function openMeals(){
+  setMealTab('Cardápio');
+  setView('day');
+  requestAnimationFrame(()=>document.getElementById('daily-menu')?.scrollIntoView());
+ }
+ const title=tab==='Hoje'?'Resumo do dia':tab==='Treino'?'Treino':tab==='Alimentação'?mealTab:'Evolução';
+ return <div className="app"><header><div><p className="eyebrow">PLANO · 16 SEMANAS</p><h1>{title}</h1></div><button className="today" onClick={()=>setDate(localDate(new Date()))}>Hoje</button></header>
+ <main><section className="datebar"><button aria-label="Dia anterior" onClick={()=>setDate(shiftDate(date,-1))}>‹</button><div><strong>{fmt(date)}</strong><span>{preview?'Prévia do plano':day>112?'Plano concluído':`Dia ${day} · Semana ${week}`}</span></div><button aria-label="Próximo dia" onClick={()=>setDate(shiftDate(date,1))}>›</button></section>
+ <section className="week" aria-label="Semana"><div className="week-head"><button className="week-toggle" type="button" aria-label="Esta semana: fases do plano" aria-expanded={showPhases} aria-controls="phase-list" onClick={()=>setShowPhases(value=>!value)}><span className="week-title">Esta semana</span><span>{showPhases?'Ocultar fases':'Ver fases'}</span></button></div><div className="days">{weekDates.map(d=><button aria-label={`${fmt(d)}${d===date?', selecionado':''}; abrir fases`} aria-pressed={d===date} className={d===date?'selected':''} key={d} onClick={()=>{setDate(d);setShowPhases(true)}}><span aria-hidden="true">{new Intl.DateTimeFormat('pt-BR',{weekday:'narrow'}).format(new Date(`${d}T12:00:00`))}</span><b>{Number(d.slice(-2))}</b></button>)}</div></section>
+ {showPhases&&<section className="phase-list" id="phase-list" aria-label="Fases e metas do plano">{plan.phases.map((item,index)=><article className="card phase-goal" key={item.id}><div className="card-heading"><div><p className="eyebrow">FASE {index+1}</p><h2>{item.focus}</h2></div><span className="pill">Semanas {item.weeks[0]}–{item.weeks[1]}</span></div><div className="stats"><div><span>Energia</span><b>{index===0?'2.200 kcal':item.calories==='Conforme evolução'?'Meta a definir':item.calories}</b></div><div><span>Cardio</span><b>{item.cardio}</b></div><div><span>Passos</span><b>{item.steps}</b></div></div><p className="muted">RIR {item.rir}{index===0?' · nos primeiros 14 dias, manter 2.200 kcal sem aumentar cardio.':''}</p></article>)}</section>}
+ <section className="card phase"><div className="card-heading"><div><p className="eyebrow">{preview?'PRÉVIA':'FASE ATUAL'}</p><h2>{phase.focus}</h2></div><span className="pill">Semanas {phase.weeks[0]}–{phase.weeks[1]}</span></div><div className="stats"><div><span>Energia</span><b>{day<=14?'2.200 kcal':phase.calories}</b></div><div><span>Cardio</span><b>{day<=14?'Sem aumento':phase.cardio}</b></div><div><span>Passos</span><b>{phase.steps}</b></div></div><p className="muted">RIR {phase.rir} · dias 1–14: manter 2.200 kcal, sem aumento de cardio ou redução calórica.</p></section>
+ {tab==='Treino'?<WorkoutPanel date={date} setDate={setDate} startDate={settings.startDate as LocalDate|null} phase={phase}/>:tab==='Evolução'?<EvolutionPanel date={date} startDate={settings.startDate as LocalDate|null}/>:tab===tabs[2]&&mealTab==='Cardápio'?<MenuPanel view={view} setView={setView} date={date} setDate={setDate} week={week} phase={phase} settings={settings}/>:tab===tabs[2]?<ShoppingPanel date={date} view={mealTab as 'Compras'|'Preparo'}/>:<TodayPanel date={date} setTab={setTab} setMealTab={setMealTab} week={week} phase={phase} settings={settings}/>}
+ {tab!=='Hoje'&&<section className="card"><h2>Seções do plano</h2><div className="rows">{(tab==='Alimentação'?['Refeições','Compras','Preparo','Suplementos']:tab==='Treino'?['Ficha semanal','Cardio','Hábitos']:tab==='Evolução'?['Peso','Cintura','Fotos']:['Treino','Alimentação','Hábitos','Evolução']).map(x=><button key={x} onClick={()=>x==='Refeições'?openMeals():x==='Compras'||x==='Preparo'?(setTab('Alimentação'),setMealTab(x)):setTab(x==='Treino'?'Treino':x==='Alimentação'?'Alimentação':x==='Evolução'?'Evolução':tab)}>{x}<span>›</span></button>)}</div></section>}
+ <section className="card"><h2>Perfil de referência</h2><p className="muted">{settings.profile.name} · {settings.profile.age} anos · {settings.profile.heightCm/100} m · {settings.profile.weightKg} kg</p><button className="text-button" onClick={()=>setShowStart(true)}>Configurar início do plano</button><p className="muted">Se limpar os dados do navegador, seus registros locais podem ser apagados. Exporte backups regularmente.</p><div className="rows"><button onClick={doExport}>Exportar backup JSON<span>↓</span></button><button onClick={()=>importRef.current?.click()}>Restaurar backup JSON<span>↑</span></button></div><input ref={importRef} hidden type="file" accept="application/json,.json" onChange={e=>{const f=e.target.files?.[0];if(f)void doImport(f);e.currentTarget.value=''}}/>{backupMessage&&<p role="status" className="muted">{backupMessage}</p>}</section>
+ </main><nav className="bottom" aria-label="Navegação principal">{tabs.map((t,i)=><button key={t} aria-current={tab===t?'page':undefined} onClick={()=>setTab(t)}><span aria-hidden="true">{icons[i]}</span>{t}</button>)}</nav>
+ {showStart&&<div className="scrim"><section className="dialog" role="dialog" aria-modal="true" aria-labelledby="start-title"><p className="eyebrow">CONFIGURAÇÃO LOCAL</p><h2 id="start-title">Quando começa seu plano?</h2><p className="muted">Você pode consultar a prévia antes de começar. A data selecionada fica salva neste navegador.</p><label>Data de início<input type="date" value={draft} onChange={e=>setDraft(e.target.value)}/></label><button className="primary" onClick={setStart}>Salvar início</button><button className="text-button" onClick={()=>setShowStart(false)}>Continuar na prévia</button></section></div>}
+ </div>
+}
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);

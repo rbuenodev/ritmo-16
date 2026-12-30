@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "planId": "plano-16-semanas",
+  "revision": 1,
+  "phases": [
+    {
+      "id": "phase-consistency",
+      "weeks": [
+        1,
+        4
+      ],
+      "focus": "Consistência",
+      "rir": "2–3",
+      "calories": "2.200 kcal",
+      "cardio": "60 min/semana",
+      "steps": "7–8 mil/dia"
+    },
+    {
+      "id": "phase-strength",
+      "weeks": [
+        5,
+        12
+      ],
+      "focus": "Hipertrofia e força",
+      "rir": "1–2",
+      "calories": "2.050–2.200 kcal",
+      "cardio": "80–100 min/semana",
+      "steps": "8–10 mil/dia"
+    },
+    {
+      "id": "phase-definition",
+      "weeks": [
+        13,
+        16
+      ],
+      "focus": "Definição",
+      "rir": "1–2",
+      "calories": "Meta a definir",
+      "cardio": "100–120 min/semana",
+      "steps": "8–10 mil/dia"
+    }
+  ],
+  "workouts": [
+    {
+      "id": "workout-full-body-a",
+      "name": "Treino A",
+      "exercises": [
+        {
+          "id": "exercise-squat",
+          "name": "Agachamento",
+          "sets": 3,
+          "reps": "8–10",
+          "restSeconds": 120
+        },
+        {
+          "id": "exercise-row",
+          "name": "Remada",
+          "sets": 3,
+          "reps": "8–12",
+          "restSeconds": 90
+        }
+      ]
+    },
+    {
+      "id": "workout-weekdays-v1",
+      "name": "Ficha semanal",
+      "exercises": [
+        {
+          "id": "workout-mon-bench",
+          "name": "workout-mon-bench"
+        },
+        {
+          "id": "workout-mon-row",
+          "name": "workout-mon-row"
+        },
+        {
+          "id": "workout-mon-incline",
+          "name": "workout-mon-incline"
+        },
+        {
+          "id": "workout-mon-pulldown",
+          "name": "workout-mon-pulldown"
+        },
+        {
+          "id": "workout-mon-lateral",
+          "name": "workout-mon-lateral"
+        },
+        {
+          "id": "workout-mon-curl",
+          "name": "workout-mon-curl"
+        },
+        {
+          "id": "workout-mon-triceps",
+          "name": "workout-mon-triceps"
+        },
+        {
+          "id": "workout-tue-squat",
+          "name": "workout-tue-squat"
+        },
+        {
+          "id": "workout-tue-rdl",
+          "name": "workout-tue-rdl"
+        },
+        {
+          "id": "workout-tue-press",
+          "name": "workout-tue-press"
+        },
+        {
+          "id": "workout-tue-curl",
+          "name": "workout-tue-curl"
+        },
+        {
+          "id": "workout-tue-calf",
+          "name": "workout-tue-calf"
+        },
+        {
+          "id": "workout-tue-abs",
+          "name": "workout-tue-abs"
+        },
+        {
+          "id": "workout-wed-incline",
+          "name": "workout-wed-incline"
+        },
+        {
+          "id": "workout-wed-machine",
+          "name": "workout-wed-machine"
+        },
+        {
+          "id": "workout-wed-press",
+          "name": "workout-wed-press"
+        },
+        {
+          "id": "workout-wed-lateral",
+          "name": "workout-wed-lateral"
+        },
+        {
+          "id": "workout-wed-triceps",
+          "name": "workout-wed-triceps"
+        },
+        {
+          "id": "workout-thu-pull",
+          "name": "workout-thu-pull"
+        },
+        {
+          "id": "workout-thu-row",
+          "name": "workout-thu-row"
+        },
+        {
+          "id": "workout-thu-onearm",
+          "name": "workout-thu-onearm"
+        },
+        {
+          "id": "workout-thu-rear",
+          "name": "workout-thu-rear"
+        },
+        {
+          "id": "workout-thu-curl",
+          "name": "workout-thu-curl"
+        },
+        {
+          "id": "workout-thu-hammer",
+          "name": "workout-thu-hammer"
+        },
+        {
+          "id": "workout-fri-hack",
+          "name": "workout-fri-hack"
+        },
+        {
+          "id": "workout-fri-hip",
+          "name": "workout-fri-hip"
+        },
+        {
+          "id": "workout-fri-extension",
+          "name": "workout-fri-extension"
+        },
+        {
+          "id": "workout-fri-curl",
+          "name": "workout-fri-curl"
+        },
+        {
+          "id": "workout-fri-calf",
+          "name": "workout-fri-calf"
+        },
+        {
+          "id": "workout-fri-abs",
+          "name": "workout-fri-abs"
+        }
+      ]
+    }
+  ],
+  "meals": [
+    {
+      "id": "meal-breakfast",
+      "name": "Café da manhã",
+      "calories": null,
+      "proteinG": null,
+      "carbsG": null,
+      "fatG": null
+    },
+    {
+      "id": "meal-lunch",
+      "name": "Almoço",
+      "calories": null,
+      "proteinG": null,
+      "carbsG": null,
+      "fatG": null
+    },
+    {
+      "id": "meal-dinner",
+      "name": "Jantar",
+      "calories": null,
+      "proteinG": null,
+      "carbsG": null,
+      "fatG": null
+    },
+    {
+      "id": "meal-snack",
+      "name": "Lanche",
+      "calories": null,
+      "proteinG": null,
+      "carbsG": null,
+      "fatG": null
+    },
+    {
+      "id": "meal-bedtime",
+      "name": "Ceia opcional",
+      "calories": null,
+      "proteinG": null,
+      "carbsG": null,
+      "fatG": null
+    }
+  ],
+  "weeklyMenu": [
+    {
+      "id": "menu-monday",
+      "day": "segunda-feira",
+      "mealIds": [
+        "meal-breakfast",
+        "meal-lunch",
+        "meal-dinner"
+      ]
+    }
+  ],
+  "shopping": [
+    {"id":"item-chicken","category":"Carnes e ovos","name":"Peito de frango cru","quantity":"1,2 kg"},
+    {"id":"item-ground-beef","category":"Carnes e ovos","name":"Patinho moído cru","quantity":"1,4 kg"},
+    {"id":"item-tilapia","category":"Carnes e ovos","name":"Tilápia","quantity":"300 g"},
+    {"id":"item-eggs","category":"Carnes e ovos","name":"Ovos","quantity":"12 unidades"},
+    {"id":"item-rice","category":"Carboidratos","name":"Arroz","quantity":"500 g"},
+    {"id":"item-pasta","category":"Carboidratos","name":"Macarrão","quantity":"500 g"},
+    {"id":"item-potato","category":"Carboidratos","name":"Batata inglesa","quantity":"1,5 kg"},
+    {"id":"item-tapioca","category":"Carboidratos","name":"Goma de tapioca","quantity":"500 g"},
+    {"id":"item-bread","category":"Carboidratos","name":"Pão integral","quantity":"1 pacote"},
+    {"id":"item-wrap","category":"Carboidratos","name":"Rap10","quantity":"1 pacote"},
+    {"id":"item-burger-buns","category":"Carboidratos","name":"Pães de hambúrguer","quantity":"2 unidades"},
+    {"id":"item-oats","category":"Carboidratos","name":"Aveia","quantity":"250 g"},
+    {"id":"item-milk","category":"Laticínios","name":"Leite desnatado","quantity":"2 L"},
+    {"id":"item-protein-yogurt","category":"Laticínios","name":"Iogurtes proteicos","quantity":"7 unidades"},
+    {"id":"item-cream-cheese","category":"Laticínios","name":"Cream cheese","quantity":"1 pote"},
+    {"id":"item-light-requeijao","category":"Laticínios","name":"Requeijão light","quantity":"1 pote"},
+    {"id":"item-mozzarella","category":"Laticínios","name":"Muçarela","quantity":"100 g"},
+    {"id":"item-bananas","category":"Frutas","name":"Bananas","quantity":"10 unidades"},
+    {"id":"item-apples","category":"Frutas","name":"Maçãs","quantity":"7 unidades"},
+    {"id":"item-frozen-vegetables","category":"Verduras e legumes","name":"Legumes congelados sem milho","quantity":"1,2 kg"},
+    {"id":"item-arugula","category":"Verduras e legumes","name":"Rúcula","quantity":"1 maço"},
+    {"id":"item-lettuce","category":"Verduras e legumes","name":"Alface","quantity":"1 pé"},
+    {"id":"item-tomatoes","category":"Verduras e legumes","name":"Tomate","quantity":"500 g"},
+    {"id":"item-carrots","category":"Verduras e legumes","name":"Cenouras","quantity":"2 unidades"},
+    {"id":"item-broccoli","category":"Verduras e legumes","name":"Brócolis","quantity":"1 unidade"},
+    {"id":"item-olive-oil","category":"Complementos","name":"Azeite de oliva","quantity":"1 unidade"},
+    {"id":"item-nuts","category":"Complementos","name":"Castanhas","quantity":"150 g"},
+    {"id":"item-peanut-butter","category":"Complementos","name":"Pasta de amendoim integral","quantity":"1 unidade"},
+    {"id":"item-tomato-sauce","category":"Complementos","name":"Molho de tomate","quantity":"300 g"},
+    {"id":"item-coffee","category":"Complementos","name":"Café","quantity":"1 unidade"},
+    {"id":"item-seasonings","category":"Complementos","name":"Alho + cebola + temperos naturais","quantity":"a gosto"},
+    {"id":"item-whey","category":"Estoque de suplementos","name":"Whey","quantity":"cerca de 250 g"},
+    {"id":"item-creatine","category":"Estoque de suplementos","name":"Creatina","quantity":"35 g"},
+    {"id":"item-greens","category":"Estoque de suplementos","name":"All in Greens","quantity":"7 doses"}
+  ],
+  "prep": [
+    {"id":"prep-rice","day":"Domingo","name":"Preparar arroz e porções de segunda a quarta","durationMinutes":"40–60 min","sessionDurationMinutes":"40–60 min"},
+    {"id":"prep-chicken","day":"Domingo","name":"Preparar frango, patinho e legumes para segunda a quarta","durationMinutes":null},
+    {"id":"prep-wednesday","day":"Quarta","name":"Repor carnes, preparar hambúrgueres e porções restantes","durationMinutes":"30–40 min"}
+  ],
+  "supplements": [
+    {
+      "id": "supplement-protein",
+      "name": "Proteína em pó",
+      "dose": null,
+      "schedule": null
+    }
+  ],
+  "habits": [
+    {
+      "id": "habit-water",
+      "name": "Hidratação",
+      "target": null,
+      "unit": null
+    },
+    {
+      "id": "habit-sleep",
+      "name": "Sono",
+      "target": null,
+      "unit": null
+    }
+  ],
+  "weightReferences": [
+    {
+      "id": "weight-reference-start",
+      "day": 1,
+      "weightKg": null
+    },
+    {
+      "id": "weight-reference-midpoint",
+      "day": 56,
+      "weightKg": null
+    },
+    {
+      "id": "weight-reference-end",
+      "day": 112,
+      "weightKg": null
+    }
+  ]
+}
